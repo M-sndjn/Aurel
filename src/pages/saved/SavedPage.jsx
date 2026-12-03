@@ -22,8 +22,10 @@ function formatPrice(price) {
 }
 
 function SavedPage() {
+    
   const { savedProperties, toggleSaved } = useSavedProperties()
-
+  const [currentPage, setCurrentPage] = useState(1)
+  const propertiesPerPage = 9
   const [properties, setProperties] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -58,17 +60,36 @@ function SavedPage() {
     fetchProperties()
   }, [])
 
+
   // Display only saved listings
   const savedListings = properties.filter((listing) =>
     savedProperties.includes(String(listing.id))
   )
+
+   // Calculate pagination
+    const totalPages = Math.ceil(
+    savedListings.length / propertiesPerPage
+    )
+
+    const indexOfLastProperty = currentPage * propertiesPerPage
+
+    const indexOfFirstProperty =
+    indexOfLastProperty - propertiesPerPage
+
+
+    const currentProperties = savedListings.slice(
+    indexOfFirstProperty,
+    indexOfLastProperty
+    )
+
+  
 
   return (
     <main className="min-h-screen bg-[#080808] text-white">
       <section className="mx-auto w-full max-w-[1600px] px-6 pb-24 pt-36 md:px-12 lg:px-16">
 
         {/* Page Heading */}
-        <div className="mb-12">
+        <div className="mb-5 border-b pb-7 border-white/45">
           <span className="mb-4 block text-xs tracking-[0.3em] text-white/40">
             AUREL / YOUR COLLECTION
           </span>
@@ -119,7 +140,7 @@ function SavedPage() {
         {/* Saved Property Grid */}
         {!loading && !error && savedListings.length > 0 && (
           <>
-            <div className="mb-8">
+            <div className="mb-8 border-t pt-5 border-white/10 ">
               <p className="text-xs tracking-[0.15em] text-white/50">
                 YOUR COLLECTION
               </p>
@@ -131,10 +152,10 @@ function SavedPage() {
 
             <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
 
-              {savedListings.map((listing, index) => {
+              {currentProperties.map((listing, index) => {
                 const property = listing.property ?? {}
                 const image = propertyImages[index % propertyImages.length]
-
+                
                 return (
                   <Link
                     key={listing.id}
@@ -165,7 +186,7 @@ function SavedPage() {
                         ♥
                       </button>
 
-                      <span className="absolute left-4 top-4 bg-black/70 px-3 py-2 text-[10px] tracking-wider text-white">
+                      <span className="absolute left-4 top-4 bg-black/60 px-3 py-2 text-[10px] tracking-wider text-white">
                         {listing.listing_status?.toUpperCase() || 'PROPERTY'}
                       </span>
                     </div>
@@ -200,6 +221,36 @@ function SavedPage() {
 
             </div>
           </>
+        )}
+
+                {/* Pagination */}
+        {totalPages > 1 && (
+        <div className="mt-16 flex items-center justify-center gap-6">
+
+            {/* Previous */}
+            <button
+            onClick={() => setCurrentPage((prev) => prev - 1)}
+            disabled={currentPage === 1}
+            className="text-xs tracking-wider text-white/60 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-20"
+            >
+            PREVIOUS
+            </button>
+
+            {/* Page Number */}
+            <span className="text-sm text-white/70">
+            {currentPage} / {totalPages}
+            </span>
+
+            {/* Next */}
+            <button
+            onClick={() => setCurrentPage((prev) => prev + 1)}
+            disabled={currentPage === totalPages}
+            className="text-xs tracking-wider text-white/60 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-20"
+            >
+            NEXT
+            </button>
+
+        </div>
         )}
 
       </section>

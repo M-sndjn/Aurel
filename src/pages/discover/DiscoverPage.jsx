@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSavedProperties } from '../../context/SavedPropertiesContext'
 
-const API_URL =
+const API_URL = 
   'https://databasesample.com/mock/property-listings/listings?listing_status=active&_expand=property'
 
 // Representative property photos.
@@ -157,7 +157,7 @@ function DiscoverPage() {
       <section className="mx-auto w-full max-w-[1600px] px-6 pb-24 pt-36 md:px-12 lg:px-16">
 
         {/* Page Heading */}
-        <div className="mb-12">
+        <div className="mb-5 border-b pb-7 border-white/45">
           <span className="mb-4 block text-xs tracking-[0.3em] text-white/40">
             AUREL / PROPERTY COLLECTION
           </span>
@@ -173,13 +173,13 @@ function DiscoverPage() {
         </div>
 
         {/* Filters */}
-        <div className="mb-12 border-y border-white/10 py-6">
+        <div className="mb-12 border-y border-white/10 py-6"> 
 
           {/* Location Search */}
           <div className="mb-5">
             <label
               htmlFor="location"
-              className="mb-2 block text-[10px] tracking-[0.2em] text-white/40"
+              className="mb-2 block text-[10px] tracking-[0.2em] text-white/80"
             >
               LOCATION OR ADDRESS
             </label>
@@ -201,7 +201,7 @@ function DiscoverPage() {
             <div className="min-w-[150px] flex-1">
               <label
                 htmlFor="price"
-                className="mb-2 block text-[10px] tracking-[0.2em] text-white/40"
+                className="mb-2 block text-[10px] tracking-[0.2em] text-white/80"
               >
                 MAXIMUM PRICE (PHP)
               </label>
@@ -221,7 +221,7 @@ function DiscoverPage() {
             <div className="min-w-[130px] flex-1">
               <label
                 htmlFor="bedrooms"
-                className="mb-2 block text-[10px] tracking-[0.2em] text-white/40"
+                className="mb-2 block text-[10px] tracking-[0.2em] text-white/80"
               >
                 BEDROOMS
               </label>
@@ -246,7 +246,7 @@ function DiscoverPage() {
             <div className="min-w-[130px] flex-1">
               <label
                 htmlFor="bathrooms"
-                className="mb-2 block text-[10px] tracking-[0.2em] text-white/40"
+                className="mb-2 block text-[10px] tracking-[0.2em] text-white/80"
               >
                 BATHROOMS
               </label>
@@ -270,7 +270,7 @@ function DiscoverPage() {
             <div className="min-w-[150px] flex-1">
               <label
                 htmlFor="area"
-                className="mb-2 block text-[10px] tracking-[0.2em] text-white/40"
+                className="mb-2 block text-[10px] tracking-[0.2em] text-white/80"
               >
                 MINIMUM AREA (SQFT)
               </label>
@@ -290,7 +290,7 @@ function DiscoverPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="border border-white/20 px-5 py-3 text-xs tracking-wider text-white/70 transition hover:border-white hover:text-white"
+              className="border border-white/20 px-5 py-3 text-xs tracking-wider text-white/80 transition hover:border-white hover:text-white"
             >
               CLEAR FILTERS
             </button>
@@ -372,6 +372,7 @@ function DiscoverPage() {
                       loading="lazy"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
+                    {/*Save Button*/}
                     <button
                         onClick={(e) => {
                             e.preventDefault()

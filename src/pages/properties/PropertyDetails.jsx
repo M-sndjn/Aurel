@@ -5,6 +5,8 @@ import Bathtub from '../../assets/BathtubWhite.png'
 import Bedroom from '../../assets/BedWhite.png'
 import Area from '../../assets/AreaWhite.png'
 
+import { useSavedProperties } from '../../context/SavedPropertiesContext'
+
 const API_URL =
   'https://databasesample.com/mock/property-listings/listings?listing_status=active&_expand=property'
 
@@ -23,6 +25,7 @@ const propertyImages = [
 
 function PropertyDetails() {
 const [activeImage, setActiveImage] = useState(0)
+const { toggleSaved, isSaved } = useSavedProperties()
 
 
   const { id } = useParams()
@@ -124,13 +127,23 @@ const [activeImage, setActiveImage] = useState(0)
 
       <div className="relative flex justify-end h-96 w-full overflow-hidden font-display">
         <img src={propertyImages[activeImage]} alt="" className="absolute object-cover object-center inset-0 h-full w-full" />
-        <div className="px-6 relative flex flex-col  z-10 h-full md:w-[30%] w-[40%] md:bg-black/95 bg-black/50 shadow-2xl shadow-black ">
-            
+        <div className="  px-6 py-7 relative flex flex-col  z-10 h-full md:w-[30%] w-[45%] md:bg-black/95 bg-black/50 shadow-2xl shadow-black ">
+            <button
+                onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    toggleSaved(String(listing.id))
+                }}
+                className="absolute sm:top-4 sm:right-4 top-3 right-2 z-20 text-2xl bg-black/50 rounded-full h-8 w-8 hover:scale-110 hover:bg-white hover:text-black transition-all duration-300 "
+                aria-label={isSaved(String(listing.id)) ? 'Remove from saved properties' : 'Save property'}
+                >
+                {isSaved(String(listing.id)) ? '♥' : '♡'}
+            </button>
             <div className="flex flex-col h-[40%] gap-10 ">
                 <span className="md:text-3xl text-xl ">
                     {property.address}
                 </span>
-                <span className="md:text-xl text-sm font-body ">
+                <span className="md:text-xl text-xs font-body ">
                     {formatPrice(listing.current_price)}
                 </span>
             </div>
@@ -147,7 +160,7 @@ const [activeImage, setActiveImage] = useState(0)
                 </span>
             </div>
             <div className="flex h-[30%] gap-5 items-center  text-xl border-t border-white/50 p-2">
-                <span className="md:text-xl text-xs">
+                <span className="md:text-xl text-[11px]">
                     Property Type: {property.property_type}
                 </span>
             </div>
@@ -217,9 +230,9 @@ const [activeImage, setActiveImage] = useState(0)
     </div>
 
 
-    <section className="bg-black pl-10 py-8 text-white flex justify-between">
+    <section className="bg-black pl-10 py-8 gap-5 text-white flex md:flex-row flex-col justify-between">
 
-        <div className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-3  w-[50%]">
+        <div className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-3 w-[75%] md:w-[50%]">
             
             <div>
             <p className="text-xs text-white/50">Listing ID</p>
@@ -253,14 +266,14 @@ const [activeImage, setActiveImage] = useState(0)
             </div>
 
         </div>
-        <div className=" w-[25%] p-5 flex flex-col gap-1">
+        <div className=" w-[75%] md:w-[25%] p-5 flex flex-col gap-1">
             <span className="text-4xl text-white/75 font-display">Interested?</span>
             <span className="text-md text-white/90 font-body">Make this property yours</span>
             <span className="text-xs  text-white/75 font-body">Have questions about this property?<br/>Send and inquiry to get started</span>
             <div className="flex justify-center mt-10 mb-2">
                 <Link
                 to="/"
-                className="border w-[50%] h-9 rounded-md text-center leading-8 ">
+                className="border w-[50%] h-9 text-center leading-8 hover:text-black hover:bg-white transition-all duration-300 ">
                     Inquiry
                 </Link>
             </div>

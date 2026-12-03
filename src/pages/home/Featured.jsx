@@ -7,10 +7,18 @@ import Area from "../../assets/AreaWhite.png";
 import Bathtub from "../../assets/BathtubWhite.png";
 import Bed from "../../assets/BedWhite.png";
 
+import { useSavedProperties } from '../../context/SavedPropertiesContext'
+
+
+
 const API_URL =
   "https://databasesample.com/mock/property-listings/listings?_limit=10&listing_status=active&_expand=property";
 
 function Featured() {
+  const { toggleSaved, isSaved } = useSavedProperties()
+
+  
+  
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -90,8 +98,19 @@ function Featured() {
                   key={listing.id}
                   to={`/properties/${listing.id}`}
                   state={{ listing }}
-                  className="group flex flex-col overflow-hidden"
+                  className="relative group flex flex-col overflow-hidden"
                 >
+                  <button
+                      onClick={(e) => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          toggleSaved(String(listing.id))
+                      }}
+                      className="absolute sm:top-4 sm:right-4 top-7 right-4 z-20 text-2xl bg-black/50 rounded-full h-8 w-8 hover:scale-110 hover:bg-white hover:text-black transition-all duration-300 "
+                      aria-label={isSaved(String(listing.id)) ? 'Remove from saved properties' : 'Save property'}
+                      >
+                      {isSaved(String(listing.id)) ? '♥' : '♡'}
+                  </button>
 
                   {/* Property Image */}
                   <div className="relative h-56 overflow-hidden">
@@ -110,25 +129,7 @@ function Featured() {
                       </span>
 
                       {/* Favorite Button */}
-                      <button
-                        type="button"
-                        aria-label="Save property"
-                        className="transition-transform duration-300 hover:scale-110"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="22"
-                          height="22"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-                        </svg>
-                      </button>
+
 
                     </div>
                   </div>
